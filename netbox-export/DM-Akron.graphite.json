@@ -1,0 +1,62 @@
+{
+  "name": "DM-Akron",
+  "type": "graphite",
+  "source": "netbox",
+  "motd": "Start Graphite and open http://localhost:8080/graphite to upload and view the topology: docker run -dt --rm -p 8080:80 --name graphite netreplica/graphite:latest",
+  "nodes": {
+    "dmi01-akron-rtr01": {
+      "index": "0",
+      "mgmt-ipv4-address": "",
+      "mgmt-ipv6-address": "",
+      "labels": {
+        "graph-icon": "router",
+        "graph-level": 6,
+        "role": "Router",
+        "group": "DM-Akron",
+        "platform": "Cisco IOS",
+        "vendor": "Cisco",
+        "model": "ISR 1111-8P"
+      }
+    },
+    "dmi01-akron-sw01": {
+      "index": "1",
+      "mgmt-ipv4-address": "",
+      "mgmt-ipv6-address": "",
+      "labels": {
+        "graph-icon": "access-switch",
+        "graph-level": 9,
+        "role": "Access Switch",
+        "group": "DM-Akron",
+        "platform": "unknown",
+        "vendor": "Cisco",
+        "model": "C9200-48P"
+      }
+    }
+  },
+  "links": [
+    {
+      "a": {
+        "node": "dmi01-akron-rtr01",
+        "interface": "GigabitEthernet0/1/0",
+        "peer": "z"
+      },
+      "z": {
+        "node": "dmi01-akron-sw01",
+        "interface": "GigabitEthernet1/0/1",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "dmi01-akron-rtr01",
+        "interface": "GigabitEthernet0/1/1",
+        "peer": "z"
+      },
+      "z": {
+        "node": "dmi01-akron-sw01",
+        "interface": "GigabitEthernet1/0/2",
+        "peer": "a"
+      }
+    }
+  ]
+}

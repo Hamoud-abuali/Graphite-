@@ -134,3 +134,5 @@ docker/etc/lighttpd/conf.d/mime.conf
 docker/default/topology-data.json
 docker/bootstrap-3.4.1-dist
 docker/bin/envsubst
+/examples/clab-2host/
+/examples/clab-advanced-labels/
